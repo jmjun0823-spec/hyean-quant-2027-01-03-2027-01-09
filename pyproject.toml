@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hyean-quant-2027-01-03-2027-01-09"
+version = "1.0.0"
+description = "80/20 Real-Data-First Quant Verification Pipeline for Hyean 2027 Jan W2 Market Outlook"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
