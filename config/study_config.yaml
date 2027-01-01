@@ -1,0 +1,75 @@
+study:
+  name: "hyean-quant-2027-01-03-2027-01-09"
+  target_week: "2027-01-03 ~ 2027-01-09"
+  start_date: "2006-01-01"
+  end_date: "2026-12-31"
+  random_seed: 20270108
+
+tickers:
+  kospi: "^KS11"
+  kosdaq: "^KQ11"
+  sox: "^SOX"
+  nasdaq: "^IXIC"
+  samsung: "005930.KS"
+  skhynix: "000660.KS"
+  usdkrw: "KRW=X"
+  usdjpy: "JPY=X"
+  dxy: "DX-Y.NYB"
+  us10y: "^TNX"
+  vix: "^VIX"
+
+fred_series:
+  dgs10: "DGS10"       # 미국 10년물 국채금리 (일별)
+  dexkous: "DEXKOUS"   # 원/달러 환율 (일별)
+  payems: "PAYEMS"     # 미국 비농업 고용자수 (월별)
+
+official_snapshots:
+  market_close_2026_12_30:
+    kospi_close: 5270.0
+    kospi_chg_pct: -0.8
+    kospi_foreign_net_krw_bn: -240.0
+    kosdaq_close: 779.11
+    kosdaq_chg_pct: 2.27
+    usdkrw_close: 1333.5
+    usdkrw_intraday_high: 1335.0
+    usdjpy_close: 157.8
+    dxy_close: 106.38
+    nasdaq_chg_pct: -0.63
+    sox_chg_pct: -0.84
+
+  exports_2026:
+    annual_export_usd_bn: 1151.7
+    annual_export_yoy_pct: 43.7
+    annual_trade_surplus_usd_bn: 205.8
+    dec_export_usd_bn: 141.3
+    dec_export_yoy_pct: 53.2
+    dec_trade_surplus_usd_bn: 45.59
+    dec_semi_export_usd_bn: 70.34
+    dec_semi_export_yoy_pct: 256.8
+    dec_semi_share_pct: 49.8
+    non_semi_yoy_pct: 23.0
+
+  memory_and_industry:
+    ddr4_16gb_nov_usd: 67.0
+    ddr4_16gb_dec_usd: 40.0
+    ddr4_16gb_mom_pct: -40.3
+    nand_128gb_nov_usd: 20.1
+    nand_128gb_dec_usd: 14.2
+    nand_128gb_mom_pct: -29.4
+    semi_shipment_nov_yoy_pct: 6.2
+    semi_inventory_nov_yoy_pct: 35.7
+    semi_production_nov_mom_pct: -11.4
+    lpddr4x_2027q1_qoq_pct: 21.0
+    lpddr5x_2027q1_qoq_pct: 12.0
+    cxmt_share_2025q3_pct: 5.0
+    cxmt_share_2026q3_pct: 10.0
+    trade_grace_extension: "2027-01-10 -> 2027-07-10"
+
+stress_assumptions:
+  memory_price_shock_grid_pct: [0.0, -15.0, -30.0, -40.3]
+  baseline_monthly_semi_export_usd_bn: 70.34
+  baseline_annual_non_semi_export_usd_bn: 578.0
+  kospi_base_level: 5270.0
+  kospi_support_level: 5100.0
+  fx_watch_level: 1330.0
+  mc_paths: 2000
