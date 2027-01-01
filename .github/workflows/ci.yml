@@ -15,10 +15,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       - name: Setup Python 3.11
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: "3.11"
           cache: "pip"
@@ -28,10 +28,13 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
-      - name: Setup R
-        uses: r-lib/actions/setup-r@v2
-        with:
-          r-version: "4.4.1"
+      - name: Ensure R is available
+        run: |
+          if ! command -v Rscript >/dev/null 2>&1; then
+            sudo apt-get update
+            sudo apt-get install -y r-base-core
+          fi
+          Rscript --version
 
       - name: Run Python quant pipeline (Step 1)
         env:
@@ -61,7 +64,7 @@ jobs:
         run: cat outputs/verification_report.md >> "$GITHUB_STEP_SUMMARY"
 
       - name: Upload outputs artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: hyean-2027-jan-w2-quant-outputs
           path: outputs/
